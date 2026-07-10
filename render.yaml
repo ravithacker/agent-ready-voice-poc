@@ -1,0 +1,14 @@
+# Render Blueprint — deploys the voice POC as an always-on web service.
+# US region so latency is low for a US-based tester.
+services:
+  - type: web
+    name: agent-ready-voice-poc
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # Set this in the Render dashboard (NOT stored in the repo).
+      - key: GEMINI_API_KEY
+        sync: false

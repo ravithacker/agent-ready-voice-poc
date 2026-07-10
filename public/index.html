@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice AI Demo — Marcus (FSBO seller)</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        max-width: 640px;
+        margin: 40px auto;
+        padding: 0 20px;
+        line-height: 1.5;
+      }
+      h1 { font-size: 1.4rem; margin-bottom: 4px; }
+      .sub { color: #666; margin-top: 0; }
+      #callBtn {
+        font-size: 1.1rem;
+        padding: 14px 28px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #1a7f37;
+        color: #fff;
+        margin: 20px 0 10px;
+      }
+      #callBtn.end { background: #c9302c; }
+      #callBtn:disabled { opacity: 0.5; cursor: default; }
+      .status { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+      .dot {
+        width: 12px; height: 12px; border-radius: 50%;
+        background: #bbb; display: inline-block;
+      }
+      .dot.live { background: #1a7f37; box-shadow: 0 0 0 4px rgba(26,127,55,.2); }
+      .dot.speaking { background: #d29922; box-shadow: 0 0 0 4px rgba(210,153,34,.2); }
+      #transcript {
+        margin-top: 20px; border-top: 1px solid #ddd; padding-top: 12px;
+        max-height: 320px; overflow-y: auto;
+      }
+      .line { margin: 6px 0; }
+      .line .who { font-weight: 600; }
+      .you .who { color: #0969da; }
+      .marcus .who { color: #1a7f37; }
+      .hint { font-size: .85rem; color: #888; }
+      code { background: rgba(127,127,127,.15); padding: 1px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>Voice AI Demo</h1>
+    <p class="sub">
+      You're a real-estate agent cold-calling <strong>Marcus</strong>, a
+      for-sale-by-owner homeowner in Austin. Try to win his listing. Speak
+      naturally — you can interrupt him.
+    </p>
+
+    <button id="callBtn">Start call</button>
+
+    <div class="status">
+      <span id="dot" class="dot"></span>
+      <span id="statusText">Idle</span>
+    </div>
+
+    <p class="hint">
+      Mic access needs <code>localhost</code> or HTTPS. Best in Chrome. Calls
+      auto-end after 4 minutes.
+    </p>
+
+    <div id="transcript"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
