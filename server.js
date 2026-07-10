@@ -121,6 +121,12 @@ class Session {
               silenceDurationMs: SILENCE_MS,
             },
           },
+          // Keep a rolling window of recent conversation instead of replaying
+          // the whole history each turn. Without this, long calls get slower
+          // and slower as context grows; with it, latency stays flat.
+          contextWindowCompression: {
+            slidingWindow: {},
+          },
         },
       };
       this.gemini.send(JSON.stringify(setup));
